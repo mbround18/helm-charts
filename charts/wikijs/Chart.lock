@@ -7,6 +7,6 @@ dependencies:
   version: 0.1.13
 - name: meilisearch
   repository: https://mbround18.github.io/helm-charts
-  version: 0.1.44
-digest: sha256:2b2b7385a876dfcd30be4fd20ccd548d7d6565edeebe472d7f13bf4336f68285
-generated: "2026-11-23T19:51:15.415967644Z"
+  version: 0.1.45
+digest: sha256:6c9d2bf544175e202fe75bfa7a38a54f2c41503d2b7116d0db2f7f68f7482c16
+generated: "2026-12-01T01:16:37.543494922Z"
