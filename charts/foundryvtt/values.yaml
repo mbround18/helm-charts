@@ -6,7 +6,7 @@ fullnameOverride: foundryvtt-dnd-boop-ninja
 ########################################################
 image:
   repository: mbround18/foundryvtt-docker
-  tag: v3.0.98
+  tag: v3.0.99
   pullPolicy: IfNotPresent
 
 sslProxy: false
