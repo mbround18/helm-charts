@@ -9,12 +9,12 @@ runs:
   using: "composite"
   steps:
     - name: Setup Helm
-      uses: azure/setup-helm@v4
+      uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
       with:
         version: "${{ inputs.version }}"
 
     # use https://github.com/actions/github-script to find all chart.yaml and chart.lock files and extract repositories and add them
-    - uses: actions/github-script@v8
+    - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
       with:
         script: |
           const { execSync } = require('child_process');
