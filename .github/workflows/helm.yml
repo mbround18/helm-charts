@@ -43,7 +43,7 @@ jobs:
         uses: ./.github/actions/setup-helm
 
       - name: Install paws
-        uses: mbround18/paws/actions/paws-up@e3663a7c3812cf2b10400224c14145a2a004a0d9 # main
+        uses: mbround18/paws/actions/paws-up@4ae194a691617208ffcc8c1398d27c0db6e74566 # main
 
       - name: Lint charts
         run: make lint
@@ -193,7 +193,7 @@ jobs:
         uses: ./.github/actions/setup-helm
 
       - name: Install paws
-        uses: mbround18/paws/actions/paws-up@e3663a7c3812cf2b10400224c14145a2a004a0d9 # main
+        uses: mbround18/paws/actions/paws-up@4ae194a691617208ffcc8c1398d27c0db6e74566 # main
 
       - name: Build Helm charts
         run: |
