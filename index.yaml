@@ -3,7 +3,7 @@ entries:
   audiobookshelf:
   - apiVersion: v2
     appVersion: 2.19.0
-    created: "2026-12-27T06:54:53.334657172Z"
+    created: "2026-12-27T07:25:47.446327585Z"
     dependencies:
     - condition: istio-ingress.enabled
       name: istio-ingress
@@ -13,7 +13,7 @@ entries:
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.1
     description: Helm chart for Audiobookshelf (self-hosted audiobook & podcast server)
-    digest: 56ccc0bdcbcf4fce7143fa6b7a0b9fa343bdd257bc00775e6bae8d38e1fe4cac
+    digest: 15454af40579c46b5d8fee287222549bab6a5eee3bf48b570d802ea931ce3b36
     name: audiobookshelf
     type: application
     urls:
@@ -426,13 +426,13 @@ entries:
     version: 0.1.0
   backup-job:
   - apiVersion: v2
-    created: "2026-12-27T06:54:54.275646442Z"
+    created: "2026-12-27T07:25:48.420250961Z"
     dependencies:
     - name: gitops-tools
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.1
     description: Reusable, self-cleaning backup CronJob for stateful/game-server charts
-    digest: 94910e73e8203c44de125f501860a0b3fb0657f1e6db82cba60620ef280b2a15
+    digest: dbb04d42a94b13cbd01d9c03b13154b97091471548e6fee8e297d8119d93ef67
     name: backup-job
     type: application
     urls:
@@ -459,6 +459,25 @@ entries:
     - https://github.com/mbround18/helm-charts/releases/download/bubble-system-0.1.0/bubble-system-0.1.0.tgz
     version: 0.1.0
   bubble-ttrpg:
+  - apiVersion: v2
+    appVersion: latest
+    created: "2026-12-27T07:26:15.405433995Z"
+    dependencies:
+    - name: gitops-tools
+      repository: file://../gitops-tools
+      version: 0.1.1
+    - condition: mongo.enabled
+      name: mongo
+      repository: file://../mongo
+      version: 0.1.2
+    description: A Helm chart for the Bubbles game system app (Rust/actix-web backend
+      serving the built React frontend)
+    digest: d0479151bc3e83f2d37e270b27bb7a5bc434dee4450a8f4988f8f0ab51a6d1c0
+    name: bubble-ttrpg
+    type: application
+    urls:
+    - https://github.com/mbround18/helm-charts/releases/download/bubble-ttrpg-0.1.2/bubble-ttrpg-0.1.2.tgz
+    version: 0.1.2
   - apiVersion: v2
     appVersion: latest
     created: "2026-12-27T06:55:20.894425208Z"
@@ -500,7 +519,7 @@ entries:
   changedetection-io:
   - apiVersion: v2
     appVersion: 0.49.3
-    created: "2026-12-27T06:55:18.139102421Z"
+    created: "2026-12-27T07:26:12.461143736Z"
     dependencies:
     - name: gitops-tools
       repository: file://../gitops-tools
@@ -511,7 +530,7 @@ entries:
       version: 0.1.13
     description: A Helm chart for changedetection.io - the best tool for monitoring
       website changes.
-    digest: c46327c4549ad4ff5338f72cffe95a0ee17124e830479a5aeee6bf8bb66b6ada
+    digest: 8dc5805486cef445a7b3d53c3698952598af35dbb12f378324a4a26db18abb0c
     name: changedetection-io
     type: application
     urls:
@@ -900,7 +919,7 @@ entries:
   enshrouded:
   - apiVersion: v2
     appVersion: latest
-    created: "2026-12-27T06:55:13.342053204Z"
+    created: "2026-12-27T07:26:07.281467758Z"
     dependencies:
     - name: gitops-tools
       repository: https://mbround18.github.io/helm-charts
@@ -909,7 +928,7 @@ entries:
       repository: file://../backup-job
       version: 0.1.0
     description: A Helm chart for Kubernetes
-    digest: 7c094d444550cf5f6169ff7bfde43b6c3289f1b7e9e32344b21543fd6df80870
+    digest: 10aa240025b2716999af3cccc165be6a86d3c25bd07d63ba20c820ecb03d6dc1
     name: enshrouded
     type: application
     urls:
@@ -1099,10 +1118,10 @@ entries:
   external-secret-resources:
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-27T06:54:54.507293576Z"
+    created: "2026-12-27T07:25:48.668718879Z"
     description: Reusable Helm chart for External Secrets Operator resources with
       retention defaults
-    digest: 951a56a801ca3f10d3d16581a83f04657faaf455a165f8e889552a0a4625c45c
+    digest: 648870badd8ba726e4c8ace7ab2ed7b1b3bf04c6daa355f72521ca3233f9dbd7
     name: external-secret-resources
     type: application
     urls:
@@ -1155,7 +1174,7 @@ entries:
   forgejo:
   - apiVersion: v2
     appVersion: "15"
-    created: "2026-12-27T06:54:56.010075557Z"
+    created: "2026-12-27T07:25:50.116346033Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1166,7 +1185,7 @@ entries:
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.1
     description: A Helm chart for Forgejo, a self-hosted lightweight software forge.
-    digest: 5ef7c1de4bcd250c26092a876e7ff9043c08a5971f288b24a553e82af5ad8b37
+    digest: fb9f311289937451c3842dae90967c3f971dc63a9153812638af84afd9fdc2b0
     home: https://forgejo.org/
     icon: https://forgejo.org/images/forgejo-wordmark.svg
     keywords:
@@ -1745,7 +1764,7 @@ entries:
   foundryvtt:
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-27T06:54:57.388807514Z"
+    created: "2026-12-27T07:25:51.469276408Z"
     dependencies:
     - condition: istio-ingress.enabled
       name: istio-ingress
@@ -1755,7 +1774,7 @@ entries:
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.1
     description: A Helm chart for Foundry Virtual Tabletop
-    digest: 949e506a75b9917250440a297d7dd8536e26f0973cb84f98b6c87f2fbc14033b
+    digest: af8aeead77ee1e9d26143083556967a828da29eaa2d7d3f2fa7f10695ec21976
     home: https://foundryvtt.com/
     keywords:
     - foundry
@@ -4294,13 +4313,13 @@ entries:
   fvtt-dndbeyond-companion:
   - apiVersion: v2
     appVersion: v1.1.0
-    created: "2026-12-27T06:54:58.370098807Z"
+    created: "2026-12-27T07:25:52.444300523Z"
     dependencies:
     - name: gitops-tools
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.1
     description: A Helm chart for Kubernetes
-    digest: bb2bce84db21925e984165897aa16a94434879854cc3f47c7b327759e581888b
+    digest: 2ef82c47ef209a0a02f21b033a0c3499589f5c5b828fb4fab46059523adb313b
     icon: https://raw.githubusercontent.com/mbround18/helm-charts/main/charts/fvtt-dndbeyond-companion/logo/logo.png
     name: fvtt-dndbeyond-companion
     type: application
@@ -4469,9 +4488,9 @@ entries:
     version: 0.0.1
   game-tools:
   - apiVersion: v2
-    created: "2026-12-27T06:54:58.606293677Z"
+    created: "2026-12-27T07:25:52.703686975Z"
     description: Shared helper subchart for game server deployments
-    digest: 192858911221f81ece89c948989a3e7253363884023f691e8762d795df999f96
+    digest: 0cb3e845fe24b71927dd7264b118a3af934c4f2b3dd5dd49977f7d5a6c36f88b
     name: game-tools
     type: library
     urls:
@@ -4498,10 +4517,10 @@ entries:
   gh-job-audit:
   - apiVersion: v2
     appVersion: 0.8.0
-    created: "2026-12-27T06:54:58.875772498Z"
+    created: "2026-12-27T07:25:52.989894748Z"
     description: GitHub audit + Actions-usage watcher (weekly report, usage alerts,
       email action buttons backed by NATS)
-    digest: 6feace253d29d620c334990d97adacca479b519eb56556b8daa400fc6194471d
+    digest: 3074df907a71ec750111301c6df07a9c3928ecbf42cfb9d9c5bb5c0d678450b6
     name: gh-job-audit
     type: application
     urls:
@@ -4575,9 +4594,9 @@ entries:
     version: 0.2.0
   gitops-tools:
   - apiVersion: v2
-    created: "2026-12-27T06:54:59.116338742Z"
+    created: "2026-12-27T07:25:53.245566079Z"
     description: Shared helper library for GitOps-oriented Helm metadata helpers
-    digest: 839f472b04940b2911deea2b13a65961eeeaed3e675300e7f24cd8fb970a6b28
+    digest: 97b7bd20a168f64ba0b54df8bea9dc81e1656aa50b53f31290a559c1ec89661c
     name: gitops-tools
     type: library
     urls:
@@ -4595,7 +4614,7 @@ entries:
   grafana:
   - apiVersion: v2
     appVersion: 10.4.1
-    created: "2026-12-27T06:55:19.246008213Z"
+    created: "2026-12-27T07:26:13.562066465Z"
     dependencies:
     - alias: externalSecrets
       name: external-secret-resources
@@ -4612,7 +4631,7 @@ entries:
       repository: file://../gitops-tools
       version: 0.1.1
     description: A wrapper chart for Grafana with opinionated Istio and GitOps integrations.
-    digest: d34c48d5834c738fb3d42a90f6694ba0f58aac68d805e26f3b711b7baa33356c
+    digest: 528dc7f3782bff5907b3856a20a760844a0b73096c9829ebb9723f73ac74be5b
     name: grafana
     type: application
     urls:
@@ -4918,7 +4937,7 @@ entries:
   helm-hub:
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-27T06:55:20.346009151Z"
+    created: "2026-12-27T07:26:14.802726622Z"
     dependencies:
     - name: gitops-tools
       repository: file://../gitops-tools
@@ -4932,7 +4951,7 @@ entries:
       repository: file://../postgres
       version: 0.1.32
     description: A Helm chart for Helm Hub - a modern helm chart repository.
-    digest: a1d656f00d76cf9056096c4a9937cd4c80a3a95e30631bad12d5ce105392382d
+    digest: ddd954aea455a7d2d64edd2f2bbb401d1f78405a7a505a5c32e846109822222b
     name: helm-hub
     type: application
     urls:
@@ -5139,13 +5158,13 @@ entries:
   hytale:
   - apiVersion: v2
     appVersion: v0.0.1
-    created: "2026-12-27T06:55:00.110448363Z"
+    created: "2026-12-27T07:25:54.227111172Z"
     dependencies:
     - name: gitops-tools
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.1
     description: A Helm chart for the Hytale dedicated server
-    digest: 3c0134c781d9b3045f588c7c055ad39353d7986752a6d763cdeaf56bf19243ac
+    digest: 7a28ac26327ecd6bb26ab12abb121184193fb0b558b7be81477f0721dfd523f9
     name: hytale
     type: application
     urls:
@@ -5406,10 +5425,10 @@ entries:
   istio-ingress:
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-27T06:55:00.364445636Z"
+    created: "2026-12-27T07:25:54.501114698Z"
     description: A flexible Istio ingress subchart for managing Gateway and VirtualService
       resources
-    digest: e7b7db7b8d70047b02cf22d7fd53c31a1cdfc8d24c686571923f1d9b42d62e4c
+    digest: fb5239ab32c17403ff78f5aac53eafe64b2483f3bd6d59297475032c27f8ccb7
     name: istio-ingress
     type: application
     urls:
@@ -5517,10 +5536,10 @@ entries:
   k8s-reaper:
   - apiVersion: v2
     appVersion: 0.2.0
-    created: "2026-12-27T06:55:00.62486808Z"
+    created: "2026-12-27T07:25:54.777778989Z"
     description: Kubernetes controller that reports, and in full mode stops, workloads
       that have been crash-looping for a long time.
-    digest: bf08d7ded4e214b3fee8a7c1cef3236a2db92e3d7123101bf6115010c0962d4e
+    digest: 8654f20b72806e59f4f8f222389471137e6725cb93619c8c1e72c5b094b20272
     home: https://github.com/mbround18/k8s-reaper
     keywords:
     - kubernetes
@@ -5623,7 +5642,7 @@ entries:
   keycloak:
   - apiVersion: v2
     appVersion: 26.4.0
-    created: "2026-12-27T06:55:19.797482309Z"
+    created: "2026-12-27T07:26:14.179990628Z"
     dependencies:
     - condition: istio-ingress.enabled
       name: istio-ingress
@@ -5634,7 +5653,7 @@ entries:
       version: 0.1.1
     description: A production-ready Keycloak chart with GitOps-aware ordering and
       secure defaults
-    digest: c4986510aae67bfeeb74451316f919fc02910524ae337c7db02c2318070931f4
+    digest: f5c5d4c3befd4ce9fa70b89078ff163e6d5342a40a1f0f20e6c97cdd7ed7d036
     name: keycloak
     type: application
     urls:
@@ -6053,7 +6072,7 @@ entries:
   keygen:
   - apiVersion: v2
     appVersion: latest
-    created: "2026-12-27T06:55:21.999336699Z"
+    created: "2026-12-27T07:26:16.630871512Z"
     dependencies:
     - condition: postgres.enabled
       name: postgres
@@ -6068,7 +6087,7 @@ entries:
       version: 0.1.1
     description: A Helm chart for Keygen, a self-hosted software licensing and distribution
       API.
-    digest: 739c449ed95c501159ad939803795f81d21270c244694edb6359f2db7d59ad13
+    digest: c072ae5cfa4b06720c20cde0db1baf7e3faca063b493f6dbb7c0ad6bc32bb8e3
     home: https://keygen.sh/
     icon: https://keygen.sh/favicon.ico
     keywords:
@@ -6219,14 +6238,14 @@ entries:
   meilisearch:
   - apiVersion: v2
     appVersion: v1.30.0
-    created: "2026-12-27T06:55:01.612834894Z"
+    created: "2026-12-27T07:25:55.784044117Z"
     dependencies:
     - condition: istio-ingress.enabled
       name: istio-ingress
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.13
     description: A Helm chart for Meilisearch
-    digest: 7f21fa128f55857a03742837850d90b18d3c3a23d08aa32fc3e4617abdb5c531
+    digest: f267bbcb7de35411a5c76770e67d94b08d2cb81d85e7f8b42537f01fd3df2c57
     name: meilisearch
     type: application
     urls:
@@ -6835,14 +6854,14 @@ entries:
   mongo:
   - apiVersion: v2
     appVersion: "8"
-    created: "2026-12-27T06:55:14.870930453Z"
+    created: "2026-12-27T07:26:08.856832773Z"
     dependencies:
     - name: gitops-tools
       repository: file://../gitops-tools
       version: 0.1.1
     description: MongoDB Helm chart with persistent storage and optional root-credential
       secret management
-    digest: 80af930ef4c5e74a8e74fcf174f975e27c76b3f561a485d73a0df94aa34fa044
+    digest: c32bd3403c0b38eddb11fd9688173b0e3b363d9d633658d3ee8982b9c0676cda
     name: mongo
     type: application
     urls:
@@ -6881,7 +6900,7 @@ entries:
   nextcloud:
   - apiVersion: v2
     appVersion: production-apache
-    created: "2026-12-27T06:55:03.027306944Z"
+    created: "2026-12-27T07:25:57.146394327Z"
     dependencies:
     - condition: istio-ingress.enabled
       name: istio-ingress
@@ -6892,7 +6911,7 @@ entries:
       version: 0.1.1
     description: Helm chart for Nextcloud (self-hosted file sync & collaboration platform)
       with a bundled MySQL database
-    digest: 273bfe24260841d426629e11c0abc430121d0f648b8f754f90895f13ad4ed5b3
+    digest: 604dd2b074991bb6d60857b568e1f71266cec9c0b08dda444accc18a29e19f16
     name: nextcloud
     type: application
     urls:
@@ -6996,13 +7015,13 @@ entries:
   openobserve:
   - apiVersion: v2
     appVersion: latest
-    created: "2026-12-27T06:55:15.432103423Z"
+    created: "2026-12-27T07:26:09.471442506Z"
     dependencies:
     - name: gitops-tools
       repository: file://../gitops-tools
       version: 0.1.1
     description: A Helm chart for OpenObserve in single-binary mode.
-    digest: 07b672db94853c975fc2e3d1d0f79099818e48f42bccd833bfbd91e05282bd36
+    digest: d55d80544c2aa4a900056f518c9167e67c91fbef2f154e8fd95228b7a1d1dd79
     icon: https://openobserve.ai/img/logo/logo_horizontal.svg
     name: openobserve
     type: application
@@ -7012,13 +7031,13 @@ entries:
   opentelemetry-collector:
   - apiVersion: v2
     appVersion: 0.150.1-386
-    created: "2026-12-27T06:55:04.02486123Z"
+    created: "2026-12-27T07:25:58.165816434Z"
     dependencies:
     - name: gitops-tools
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.1
     description: A Helm chart for Kubernetes
-    digest: 22310126ce854f39fcf2b6f0a6654edb6ab7090f4b4d94864099f174a613ba5f
+    digest: c70fa86c3ff835f461f2b99fe733af0aa9f9c66bffae684670ba7ded46f0bdb9
     icon: https://github.com/cncf/artwork/blob/main/projects/opentelemetry/icon/color/opentelemetry-icon-color.svg
     name: opentelemetry-collector
     type: application
@@ -7290,7 +7309,7 @@ entries:
   palworld:
   - apiVersion: v2
     appVersion: "2.1"
-    created: "2026-12-27T06:55:14.329420413Z"
+    created: "2026-12-27T07:26:08.258533207Z"
     dependencies:
     - name: gitops-tools
       repository: https://mbround18.github.io/helm-charts
@@ -7299,7 +7318,7 @@ entries:
       repository: file://../backup-job
       version: 0.1.0
     description: A Helm chart for Kubernetes
-    digest: 4f334a36e645d67a2d3312f387e3cd16cd7bfc4e76aac56b4c82c58a11c2e39c
+    digest: 90279d2d4c01ce9513e2d3937316f37095896bf43069f70e3cf0ae0f57e3a0e2
     name: palworld
     type: application
     urls:
@@ -7578,9 +7597,9 @@ entries:
   postgres:
   - apiVersion: v2
     appVersion: "18.3"
-    created: "2026-12-27T06:55:04.286657082Z"
+    created: "2026-12-27T07:25:58.456650618Z"
     description: PostgreSQL Helm chart with HA and secret management
-    digest: a65884937e932dcfb15cc91437c078b33b9ce44e9d094e5d2ff94c2cd82ae776
+    digest: ea59005f995d4bfeeb999208984c42bf335e561323579617805a450ba15036a1
     name: postgres
     urls:
     - https://github.com/mbround18/helm-charts/releases/download/postgres-0.1.32/postgres-0.1.32.tgz
@@ -7750,13 +7769,13 @@ entries:
   pvc-watcher:
   - apiVersion: v2
     appVersion: latest
-    created: "2026-12-27T06:55:05.290905207Z"
+    created: "2026-12-27T07:25:59.47108363Z"
     dependencies:
     - name: gitops-tools
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.1
     description: A Helm chart for Kubernetes
-    digest: bf0787ac490b4936827aa0cef55904e5375e7e7ffcd6cc1cc463277b74456494
+    digest: e4cb228764d1746fbd4ea6938b3094786632e853fd5d62c86f597ccc825419b2
     name: pvc-watcher
     type: application
     urls:
@@ -7849,14 +7868,14 @@ entries:
   redis:
   - apiVersion: v2
     appVersion: "7"
-    created: "2026-12-27T06:55:15.972246322Z"
+    created: "2026-12-27T07:26:10.071140913Z"
     dependencies:
     - name: gitops-tools
       repository: file://../gitops-tools
       version: 0.1.1
     description: Redis Helm chart with persistent storage and optional password-secret
       management
-    digest: 2963015dac0167e16472e8c8790fc8da6b3915cf73caf94f462c3909a415d19c
+    digest: 037e36a918963145306f716522706806315a6544373b3892a428d245e5400e1b
     name: redis
     type: application
     urls:
@@ -7865,14 +7884,14 @@ entries:
   rustfs:
   - apiVersion: v2
     appVersion: latest
-    created: "2026-12-27T06:55:16.507967077Z"
+    created: "2026-12-27T07:26:10.666646126Z"
     dependencies:
     - name: gitops-tools
       repository: file://../gitops-tools
       version: 0.1.1
     description: A Helm chart for RustFS, a single-binary S3-compatible object store,
       with persistent storage
-    digest: 02080fd8b7b243d1f34693cfe19df247efb278eff388bfb569e25662a5cc7dde
+    digest: 30894ee698d826da22cda8e837db18b4de73738511c320e928e7d2d28ae953cf
     name: rustfs
     type: application
     urls:
@@ -7881,7 +7900,7 @@ entries:
   showcase-yourself:
   - apiVersion: v2
     appVersion: latest
-    created: "2026-12-27T06:55:21.449427687Z"
+    created: "2026-12-27T07:26:16.012400634Z"
     dependencies:
     - name: gitops-tools
       repository: file://../gitops-tools
@@ -7892,7 +7911,7 @@ entries:
       version: 0.1.2
     description: A Helm chart for showcase-yourself (React/Vite portfolio frontend
       + Actix backend with OIDC-gated admin portal for contact submissions)
-    digest: 696cb7c10c8aef4cc2df80b0a7b6f309b1ab8c507f3ce2e5967fb1c15c7e813d
+    digest: be88b10a32d44ac1f4d86ce4c7bd564d67735e61e1a9c8ec69a7d256ac40d511
     name: showcase-yourself
     type: application
     urls:
@@ -7958,7 +7977,7 @@ entries:
   static-pull-thru:
   - apiVersion: v2
     appVersion: 1.31.7
-    created: "2026-12-27T06:55:17.050848485Z"
+    created: "2026-12-27T07:26:11.266825045Z"
     dependencies:
     - name: gitops-tools
       repository: file://../gitops-tools
@@ -7966,7 +7985,7 @@ entries:
     description: A pull-through cache for a flaky origin. nginx serves the last good
       copy of each static file while the origin is down, and can inject a small "server
       offline" toast into cached pages.
-    digest: 87b955d7c63bfd2bcbda92fed45aa25741377a7c03b05199a2dbcbcd8166aa57
+    digest: 50222cab6541210c48eb97ec5e4e8dd2e879c3809961c6964f6f1e7afa8a0ed4
     name: static-pull-thru
     type: application
     urls:
@@ -7975,7 +7994,7 @@ entries:
   syncthing:
   - apiVersion: v2
     appVersion: 2.0.16
-    created: "2026-12-27T06:55:06.687559974Z"
+    created: "2026-12-27T07:26:00.855495626Z"
     dependencies:
     - condition: istio-ingress.enabled
       name: istio-ingress
@@ -7985,7 +8004,7 @@ entries:
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.1
     description: Helm chart for syncthing
-    digest: 01ea098d7b7a2784b84eb3c46dade429ffc231a325a6fc76f47a64ec4714227a
+    digest: b8c18dfdece7b359c9f09d8159a52710290c350df319653d8ec0236bc992056a
     name: syncthing
     type: application
     urls:
@@ -8330,14 +8349,14 @@ entries:
   thanos:
   - apiVersion: v2
     appVersion: v0.42.4
-    created: "2026-12-27T06:55:17.599114481Z"
+    created: "2026-12-27T07:26:11.862772249Z"
     dependencies:
     - name: gitops-tools
       repository: file://../gitops-tools
       version: 0.1.1
     description: Thanos store gateway, compactor and query for long-term Prometheus
       metrics in object storage
-    digest: 1f6087df738e996e8c7f5bc94edddd7cc635865dfc83b174ca6f56a5528f7566
+    digest: c2fa2ad7b130849fba95a4ec7c83e5df38b6fcfec4f70cc9a49ffea37a0fa75c
     name: thanos
     type: application
     urls:
@@ -8376,13 +8395,13 @@ entries:
   valheim:
   - apiVersion: v2
     appVersion: "3.6"
-    created: "2026-12-27T06:55:07.68278559Z"
+    created: "2026-12-27T07:26:01.852437738Z"
     dependencies:
     - name: gitops-tools
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.1
     description: A Helm chart for Kubernetes
-    digest: 6025133d6e13fac224f9a582071524613f036ca99d51fffa3ac86439bd2bb506
+    digest: 0287acafd8d9d1e1091a03ad94d9ab4517a59af345dfe6257bd61446d567ab07
     name: valheim
     type: application
     urls:
@@ -8591,13 +8610,13 @@ entries:
   vaultwarden:
   - apiVersion: v2
     appVersion: 1.35.7
-    created: "2026-12-27T06:55:08.674023361Z"
+    created: "2026-12-27T07:26:02.856160998Z"
     dependencies:
     - name: gitops-tools
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.1
     description: Helm chart for Vaultwarden with safety-first persistent storage defaults
-    digest: 2593e578d46f625518e636915805cb7824302570ed2f2e6aa016bd9b40445791
+    digest: 665d0f3c21b372a03e88ff83ed5fc6a12a55e3152f935c27c590cda1ef56d528
     name: vaultwarden
     type: application
     urls:
@@ -8816,7 +8835,7 @@ entries:
   vein:
   - apiVersion: v2
     appVersion: v0.0.3
-    created: "2026-12-27T06:55:10.232370776Z"
+    created: "2026-12-27T07:26:04.329714956Z"
     dependencies:
     - name: game-tools
       repository: https://mbround18.github.io/helm-charts
@@ -8825,7 +8844,7 @@ entries:
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.1
     description: A Helm chart for Vein dedicated game server
-    digest: ee9dbf41eea9895e91c89eaf7edee0d1e3154b682f97183c48b2b0fd52b117e6
+    digest: 414a1a1e5ad1f252f45a13fd126f63df39c54526de83c4c6350085b34bfbc30c
     home: https://github.com/mbround18/vein-docker
     keywords:
     - vein
@@ -9339,7 +9358,7 @@ entries:
   vtt-maps-portal:
   - apiVersion: v2
     appVersion: latest
-    created: "2026-12-27T06:55:22.552777951Z"
+    created: "2026-12-27T07:26:17.252587893Z"
     dependencies:
     - name: gitops-tools
       repository: file://../gitops-tools
@@ -9359,7 +9378,7 @@ entries:
     description: A Helm chart for the VTT Maps Portal (Rust/actix-web API serving
       the built React frontend, Discord OAuth, Mongo, and RustFS/S3-compatible map
       storage)
-    digest: 708fa9ad7533d45a64b72644c393978a34569baf0585c34a1b9da4b944cd9b21
+    digest: 2aa0ea5a4db461c6ce0f19e6959fd0ae8890c98c434cf3d2572ad82caf1bc5d8
     name: vtt-maps-portal
     type: application
     urls:
@@ -9536,7 +9555,7 @@ entries:
   wikijs:
   - apiVersion: v2
     appVersion: "2.5"
-    created: "2026-12-27T06:55:12.369610585Z"
+    created: "2026-12-27T07:26:06.314654997Z"
     dependencies:
     - name: postgres
       repository: https://mbround18.github.io/helm-charts
@@ -9550,7 +9569,7 @@ entries:
       repository: https://mbround18.github.io/helm-charts
       version: 0.1.49
     description: Wiki.js Helm chart with Meilisearch and Postgres integration
-    digest: fd176f073b41df532c724f9b5d83ec296d4237fbda008a994ac936143593e0f1
+    digest: a0369d38c731f47692be191dd5fed2e0231fb26c9cd219ea1ceb2b4512dfa3f0
     name: wikijs
     urls:
     - https://github.com/mbround18/helm-charts/releases/download/wikijs-0.2.106/wikijs-0.2.106.tgz
@@ -11487,4 +11506,4 @@ entries:
     urls:
     - https://github.com/mbround18/helm-charts/releases/download/wikijs-0.2.0/wikijs-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-27T06:55:22.551547188Z"
+generated: "2026-12-27T07:26:17.251284149Z"
