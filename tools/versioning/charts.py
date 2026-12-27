@@ -33,6 +33,12 @@ def load_chart_version(chart_yaml: Path) -> Optional[str]:
     return version if isinstance(version, str) else None
 
 
+def load_chart_name(chart_yaml: Path) -> str:
+    """Name used for release tags; it can differ from the chart's folder."""
+    name = load_yaml(chart_yaml).get("name")
+    return name if isinstance(name, str) and name else chart_yaml.parent.name
+
+
 def load_chart_type(chart_yaml: Path) -> str:
     chart_type = load_yaml(chart_yaml).get("type")
     return chart_type if isinstance(chart_type, str) else "application"
