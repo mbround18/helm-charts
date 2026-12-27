@@ -15,6 +15,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from tools.versioning.charts import (  # noqa: E402
     list_chart_dirs,
+    load_chart_name,
     load_chart_type,
     load_chart_version,
     refresh_dependency_locks,
@@ -87,8 +88,10 @@ class VersionBumpManager:
         chart_dir: Path,
         latest_tags: dict[str, tuple[str, str, tuple[int, int, int]]],
     ) -> ChartUpdate | None:
-        chart_name = chart_dir.name
         chart_yaml = chart_dir / "Chart.yaml"
+        chart_name = (
+            load_chart_name(chart_yaml) if chart_yaml.exists() else chart_dir.name
+        )
         log("INFO", f"Processing chart: {chart_name}")
         log("INFO", f"Chart path: {chart_yaml}")
 
