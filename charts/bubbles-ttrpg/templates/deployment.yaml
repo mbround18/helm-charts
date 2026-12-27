@@ -69,8 +69,11 @@ spec:
               value: "mongodb://{{ include "mongo.fullname" .Subcharts.mongo }}:{{ .Values.mongo.service.port }}"
             {{- end }}
             {{- range $key, $value := .Values.env }}
+            {{- $secretRef := get $.Values.secretEnv $key | default dict }}
+            {{- if not $secretRef.secretName }}
             - name: {{ $key }}
               value: {{ $value | quote }}
+            {{- end }}
             {{- end }}
             {{- range $name, $ref := .Values.secretEnv }}
             {{- if and $ref.secretName (ne $name "MONGODB_URI") }}

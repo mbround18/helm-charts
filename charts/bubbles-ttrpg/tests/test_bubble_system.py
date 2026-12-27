@@ -151,3 +151,33 @@ def test_no_secret_manifest_is_ever_rendered():
     ):
         documents = _render(values=values)
         assert not _documents_by_kind(documents, "Secret")
+
+
+def test_secret_env_replaces_plain_env_of_the_same_name():
+    documents = _render(
+        values={
+            "secretEnv": {
+                "DISCORD_CLIENT_ID": {
+                    "secretName": "bubble-secrets",
+                    "secretKey": "DISCORD_CLIENT_ID",
+                }
+            }
+        }
+    )
+
+    deployment = _document_by_kind(documents, "Deployment")
+    env = deployment["spec"]["template"]["spec"]["containers"][0]["env"]
+    names = [entry["name"] for entry in env]
+    assert len(names) == len(set(names))
+    assert _app_container_env(documents)["DISCORD_CLIENT_ID"] == {
+        "name": "DISCORD_CLIENT_ID",
+        "valueFrom": {
+            "secretKeyRef": {"name": "bubble-secrets", "key": "DISCORD_CLIENT_ID"}
+        },
+    }
+
+
+def test_plain_env_is_kept_when_no_secret_is_set():
+    env = _app_container_env(_render(values={"env": {"DISCORD_CLIENT_ID": "123"}}))
+
+    assert env["DISCORD_CLIENT_ID"] == {"name": "DISCORD_CLIENT_ID", "value": "123"}
