@@ -125,7 +125,7 @@ jobs:
         uses: ./.github/actions/setup-helm
 
       - name: Install paws
-        uses: mbround18/paws/actions/paws-up@d23440cfa0785af79833074559778526323529a5 # main
+        uses: mbround18/paws/actions/paws-up@5d562e86180a411a339a9d1232ab592aa3eb1542 # main
 
       - name: Publish charts
         if: github.event_name != 'pull_request'
