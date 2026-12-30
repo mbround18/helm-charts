@@ -1,0 +1,26 @@
+{{- if .Values.preUpgradeJob.enabled }}
+{{- if not .Values.preUpgradeJob.podSpec }}
+{{- fail "preUpgradeJob.podSpec is required when preUpgradeJob.enabled is true" }}
+{{- end }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "vaultwarden.fullname" . }}-pre-upgrade
+  labels:
+    {{- include "vaultwarden.labels" . | nindent 4 }}
+  annotations:
+    # Helm runs this before it changes anything else in the release, and
+    # stops the upgrade if it fails. The finished Job stays, for its log.
+    helm.sh/hook: pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  backoffLimit: {{ .Values.preUpgradeJob.backoffLimit }}
+  activeDeadlineSeconds: {{ .Values.preUpgradeJob.activeDeadlineSeconds }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "vaultwarden.name" . }}-pre-upgrade
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      {{- toYaml .Values.preUpgradeJob.podSpec | nindent 6 }}
+{{- end }}

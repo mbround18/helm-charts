@@ -54,6 +54,24 @@ helm upgrade --install vaultwarden charts/vaultwarden \
   --set persistence.create=true
 ```
 
+## Back Up Before Each Upgrade
+
+`preUpgradeJob` runs a Job of your own before `helm upgrade` changes anything. If the Job fails, the upgrade stops and the old pod keeps running.
+
+```yaml
+preUpgradeJob:
+  enabled: true
+  activeDeadlineSeconds: 600
+  podSpec:
+    serviceAccountName: vaultwarden-backup
+    restartPolicy: Never
+    containers:
+      - name: backup
+        image: example/backup:1.0.0
+```
+
+Set the Helm timeout longer than `activeDeadlineSeconds`. The Job isn't run on a first install.
+
 ## Notes
 
 - `ADMIN_TOKEN` should be an Argon2 hash, not a plain token, if you choose to let this chart create the secret.
