@@ -137,3 +137,14 @@ virtualService:
 nodeSelector: {}
 affinity: {}
 tolerations: []
+
+# A Job that must succeed before `helm upgrade` changes anything, such as a
+# backup. If it fails, the upgrade stops and the running pod is left alone.
+# It runs on every upgrade of the release, not on install.
+preUpgradeJob:
+  enabled: false
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  # The Job's whole pod spec (containers, volumes, serviceAccountName,
+  # restartPolicy, security contexts).
+  podSpec: {}

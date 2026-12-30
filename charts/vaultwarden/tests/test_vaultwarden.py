@@ -236,3 +236,43 @@ def test_argocd_force_mode_adds_instance_label_and_common_metadata():
         == "IgnoreExtraneous"
     )
     assert deployment["metadata"]["annotations"]["argocd.argoproj.io/sync-wave"] == "30"
+
+
+def test_pre_upgrade_job_is_off_by_default():
+    assert all(document.get("kind") != "Job" for document in _render())
+
+
+def test_pre_upgrade_job_blocks_the_upgrade_and_is_not_a_vaultwarden_pod():
+    documents = _render(
+        values={
+            "preUpgradeJob": {
+                "enabled": True,
+                "podSpec": {
+                    "restartPolicy": "Never",
+                    "containers": [{"name": "backup", "image": "example/backup:1"}],
+                },
+            },
+        }
+    )
+    job = _document_by_kind(documents, "Job")
+    service = _document_by_kind(documents, "Service")
+
+    assert job["metadata"]["annotations"]["helm.sh/hook"] == "pre-upgrade"
+    # hook-failed or hook-succeeded would delete the log.
+    assert (
+        job["metadata"]["annotations"]["helm.sh/hook-delete-policy"]
+        == "before-hook-creation"
+    )
+    assert job["spec"]["backoffLimit"] == 0
+    assert job["spec"]["activeDeadlineSeconds"] == 600
+    pod = job["spec"]["template"]
+    assert pod["spec"]["containers"][0]["image"] == "example/backup:1"
+    # The Service must not send vault traffic to this pod.
+    assert not (
+        service["spec"]["selector"].items() <= pod["metadata"]["labels"].items()
+    )
+
+
+def test_pre_upgrade_job_needs_a_pod_spec():
+    with pytest.raises(Exception):
+        _render(values={"preUpgradeJob": {"enabled": True}})
